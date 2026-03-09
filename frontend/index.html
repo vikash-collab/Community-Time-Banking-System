@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Time Banking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <h1>⏱️ Time Bank</h1>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#dashboard" class="nav-link" id="dashboardLink" style="display:none;">Dashboard</a>
+                    <a href="#profile" class="nav-link" id="profileLink" style="display:none;">Profile</a>
+                    <a href="#" id="logoutBtn" class="nav-link auth-link" style="display:none;">Logout</a>
+                    <a href="#login" id="loginBtn" class="nav-link auth-link">Login</a>
+                    <a href="#register" id="registerBtn" class="nav-link auth-link">Register</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <div class="container">
+                        <h2>Welcome to Community Time Banking</h2>
+                        <p>Exchange services using time as currency. Build stronger communities together.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <h3 id="totalUsers">0</h3>
+                                <p>Active Members</p>
+                            </div>
+                            <div class="stat">
+                                <h3 id="totalServices">0</h3>
+                                <p>Services Available</p>
+                            </div>
+                            <div class="stat">
+                                <h3 id="totalHours">0</h3>
+                                <p>Hours Exchanged</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <section class="features">
+                        <h2>How It Works</h2>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">👤</div>
+                                <h3>Sign Up</h3>
+                                <p>Create your account and set your time credits. New members start with 10 credits.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📋</div>
+                                <h3>List Services</h3>
+                                <p>Share what skills or services you can offer to the community.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🔍</div>
+                                <h3>Find & Request</h3>
+                                <p>Browse available services and request help from community members.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🤝</div>
+                                <h3>Exchange</h3>
+                                <p>Trade time hours. 1 hour of service = 1 time credit (adjustable per service).</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">⭐</div>
+                                <h3>Build Trust</h3>
+                                <p>Rate and review transactions to build your reputation and trust score.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📊</div>
+                                <h3>Track Progress</h3>
+                                <p>Monitor your credits, hours, and community impact through your dashboard.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="benefits">
+                        <h2>Benefits of Time Banking</h2>
+                        <ul class="benefits-list">
+                            <li>✅ Build social capital and stronger community bonds</li>
+                            <li>✅ Access services without monetary constraints</li>
+                            <li>✅ Value all skills and services equally (1 hour = 1 credit)</li>
+                            <li>✅ Create inclusion and reduce isolation</li>
+                            <li>✅ Develop reciprocity and mutual aid culture</li>
+                            <li>✅ Support local economy and well-being</li>
+                        </ul>
+                    </section>
+                </div>
+            </section>
+
+            <!-- Login Page -->
+            <section id="login" class="page">
+                <div class="container">
+                    <div class="auth-form">
+                        <h2>Login</h2>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="loginEmail">Email:</label>
+                                <input type="email" id="loginEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password:</label>
+                                <input type="password" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                        <p>Don't have an account? <a href="#register">Register here</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register Page -->
+            <section id="register" class="page">
+                <div class="container">
+                    <div class="auth-form">
+                        <h2>Create Account</h2>
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label for="regUsername">Username:</label>
+                                <input type="text" id="regUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regEmail">Email:</label>
+                                <input type="email" id="regEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword">Password:</label>
+                                <input type="password" id="regPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regFullName">Full Name:</label>
+                                <input type="text" id="regFullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regCity">City:</label>
+                                <input type="text" id="regCity">
+                            </div>
+                            <div class="form-group">
+                                <label for="regSkills">Skills You Can Offer:</label>
+                                <textarea id="regSkills" placeholder="e.g., teaching, gardening, cooking..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                        <p>Already have an account? <a href="#login">Login here</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Page -->
+            <section id="services" class="page">
+                <div class="container">
+                    <h2>Available Services</h2>
+                    <div class="services-controls">
+                        <input type="text" id="searchServices" placeholder="Search services..." class="search-box">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="education">Education</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="repair">Repair & Maintenance</option>
+                            <option value="cooking">Cooking & Food</option>
+                            <option value="gardening">Gardening</option>
+                            <option value="technology">Technology</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <button id="createServiceBtn" class="btn btn-secondary" style="display:none;">+ Add Service</button>
+                    </div>
+                    <div id="servicesList" class="services-grid">
+                        <p>Loading services...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page">
+                <div class="container">
+                    <h2>My Dashboard</h2>
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Time Credits</h3>
+                            <p class="big-number" id="myCredits">0</p>
+                            <p>Available to spend</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Hours Contributed</h3>
+                            <p class="big-number" id="myHoursContributed">0</p>
+                            <p>Services provided</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Transactions</h3>
+                            <p class="big-number" id="myTransactions">0</p>
+                            <p>Completed exchanges</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Trust Score</h3>
+                            <p class="big-number" id="myTrustScore">0</p>
+                            <p>Community reputation</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>Recent Transactions</h3>
+                        <div id="recentTransactions" class="transactions-list">
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>Pending Requests</h3>
+                        <div id="pendingRequests" class="requests-list">
+                            <p>No pending requests</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section id="profile" class="page">
+                <div class="container">
+                    <h2>My Profile</h2>
+                    <div class="profile-container">
+                        <div id="profileDisplay" class="profile-display" style="display:none;">
+                            <div class="profile-info">
+                                <p><strong>Username:</strong> <span id="dispUsername"></span></p>
+                                <p><strong>Email:</strong> <span id="dispEmail"></span></p>
+                                <p><strong>Full Name:</strong> <span id="dispFullName"></span></p>
+                                <p><strong>City:</strong> <span id="dispCity"></span></p>
+                                <p><strong>Phone:</strong> <span id="dispPhone"></span></p>
+                                <p><strong>Skills Offered:</strong> <span id="dispSkillsOffered"></span></p>
+                                <p><strong>Skills Needed:</strong> <span id="dispSkillsNeeded"></span></p>
+                                <p><strong>Bio:</strong> <span id="dispBio"></span></p>
+                            </div>
+                            <button id="editProfileBtn" class="btn btn-secondary">Edit Profile</button>
+                        </div>
+
+                        <div id="profileForm" style="display:none;">
+                            <form id="updateProfileForm">
+                                <div class="form-group">
+                                    <label for="profFullName">Full Name:</label>
+                                    <input type="text" id="profFullName">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profPhone">Phone:</label>
+                                    <input type="tel" id="profPhone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profCity">City:</label>
+                                    <input type="text" id="profCity">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profSkillsOffered">Skills Offered:</label>
+                                    <textarea id="profSkillsOffered"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profSkillsNeeded">Skills Needed:</label>
+                                    <textarea id="profSkillsNeeded"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profBio">Bio:</label>
+                                    <textarea id="profBio"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>My Services</h3>
+                        <button id="addServiceBtn" class="btn btn-secondary">+ Add New Service</button>
+                        <div id="myServicesList" class="services-grid">
+                            <p>No services yet</p>
+                        </div>
+                    </div>
+
+                    <div id="serviceFormContainer" style="display:none;" class="modal">
+                        <div class="modal-content">
+                            <span class="close" id="closeServiceForm">&times;</span>
+                            <h3>Create Service</h3>
+                            <form id="serviceForm">
+                                <div class="form-group">
+                                    <label for="serviceTitle">Title:</label>
+                                    <input type="text" id="serviceTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceDescription">Description:</label>
+                                    <textarea id="serviceDescription" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceCategory">Category:</label>
+                                    <select id="serviceCategory" required>
+                                        <option value="">Select category</option>
+                                        <option value="education">Education</option>
+                                        <option value="health">Health & Wellness</option>
+                                        <option value="repair">Repair & Maintenance</option>
+                                        <option value="cooking">Cooking & Food</option>
+                                        <option value="gardening">Gardening</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceCreditsPerHour">Time Credits Per Hour:</label>
+                                    <input type="number" id="serviceCreditsPerHour" value="1" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceAvailability">Availability:</label>
+                                    <input type="text" id="serviceAvailability" placeholder="e.g., Weekends, Evenings">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Create Service</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 Community Time Banking System. Building stronger communities through time exchange.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
